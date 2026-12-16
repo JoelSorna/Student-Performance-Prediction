@@ -1,0 +1,148 @@
+{
+  "best_model": "K-Nearest Neighbors",
+  "best_overall_model": "Random Forest",
+  "target": "performance_level",
+  "features": [
+    "previous_exam_score",
+    "previous_gpa",
+    "attendance_percentage",
+    "assignment_completion_rate",
+    "study_hours_per_day",
+    "self_study_hours",
+    "study_consistency",
+    "study_method",
+    "revision_frequency",
+    "practice_tests_completed",
+    "sleep_hours",
+    "stress_level",
+    "motivation_level"
+  ],
+  "class_labels": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "class_distribution": {
+    "Low": 45123,
+    "Medium": 41999,
+    "High": 12878
+  },
+  "dataset_rows_used": 100000,
+  "train_rows": 80000,
+  "test_rows": 20000,
+  "metrics": [
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.5205,
+      "precision_weighted": 0.5349,
+      "recall_weighted": 0.5205,
+      "f1_weighted": 0.5255
+    },
+    {
+      "model": "K-Nearest Neighbors",
+      "accuracy": 0.5779,
+      "precision_weighted": 0.5746,
+      "recall_weighted": 0.5779,
+      "f1_weighted": 0.5715
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.6184,
+      "precision_weighted": 0.6212,
+      "recall_weighted": 0.6184,
+      "f1_weighted": 0.6196
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.5979,
+      "precision_weighted": 0.6142,
+      "recall_weighted": 0.5979,
+      "f1_weighted": 0.5979
+    }
+  ],
+  "confusion_matrix": [
+    [
+      744,
+      291,
+      1541
+    ],
+    [
+      103,
+      6133,
+      2788
+    ],
+    [
+      586,
+      3133,
+      4681
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "classification_report": {
+    "High": {
+      "precision": 0.5191905094207956,
+      "recall": 0.2888198757763975,
+      "f1-score": 0.3711648790222,
+      "support": 2576.0
+    },
+    "Low": {
+      "precision": 0.6417285759129434,
+      "recall": 0.6796320921985816,
+      "f1-score": 0.6601366987783219,
+      "support": 9024.0
+    },
+    "Medium": {
+      "precision": 0.5195338512763596,
+      "recall": 0.5572619047619047,
+      "f1-score": 0.537736932797243,
+      "support": 8400.0
+    },
+    "accuracy": 0.5779,
+    "macro avg": {
+      "precision": 0.5601509788700328,
+      "recall": 0.5085712909122946,
+      "f1-score": 0.5230128368659216,
+      "support": 20000.0
+    },
+    "weighted avg": {
+      "precision": 0.5746238886013896,
+      "recall": 0.5779,
+      "f1-score": 0.5715092266816802,
+      "support": 20000.0
+    }
+  },
+  "categorical_options": {
+    "study_consistency": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "study_method": [
+      "Flashcards",
+      "Group Study",
+      "Practice Tests",
+      "Self-Reading",
+      "Summarizing"
+    ],
+    "revision_frequency": [
+      "Daily",
+      "Rarely",
+      "Weekly"
+    ],
+    "motivation_level": [
+      "High",
+      "Low",
+      "Medium"
+    ]
+  },
+  "selection_metric": "weighted F1-score",
+  "deployable_models": [
+    "Decision Tree",
+    "K-Nearest Neighbors"
+  ],
+  "accuracy": 0.5779
+}

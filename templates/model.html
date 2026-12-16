@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Model Performance{% endblock %}{% block content %}
+<h1 class="fw-bold mb-1">Model performance</h1>
+<p class="text-muted">Evaluated on the held-out 20% test set ({{ "{:,}".format(meta.test_rows) }} rows). Trained on {{ "{:,}".format(meta.train_rows) }} rows.</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="status-card"><div class="small text-muted">DEPLOYED MODEL</div><div class="fs-5 fw-semibold">{{ meta.best_model }}</div></div></div>
+  <div class="col-md-4"><div class="status-card"><div class="small text-muted">TEST ACCURACY</div><div class="fs-5 fw-semibold">{{ (meta.accuracy * 100)|round(2) }}%</div></div></div>
+  <div class="col-md-4"><div class="status-card"><div class="small text-muted">SELECTED BY</div><div class="fs-5 fw-semibold">{{ meta.selection_metric }}</div></div></div>
+</div>
+<div class="card mb-4"><div class="card-body"><h5>Model comparison</h5>
+<p class="small text-muted">Only {{ meta.deployable_models|join(" and ") }} can be deployed (project requirement). Other models are shown for comparison.</p>
+<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th></th></tr></thead><tbody>
+{% for m in meta.metrics %}<tr><td>{{ m.model }}</td><td>{{ (m.accuracy*100)|round(2) }}%</td><td>{{ (m.precision_weighted*100)|round(2) }}%</td><td>{{ (m.recall_weighted*100)|round(2) }}%</td><td>{{ (m.f1_weighted*100)|round(2) }}%</td>
+<td>{% if m.model == meta.best_model %}<span class="badge text-bg-primary">Deployed</span>{% elif m.model not in meta.deployable_models %}<span class="badge text-bg-secondary">Comparison only</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+<div class="card"><div class="card-body"><h5>Confusion matrix · {{ meta.best_model }}</h5>
+<p class="small text-muted">Rows are the true class; columns are the predicted class. The diagonal shows correct predictions.</p>
+<div class="table-responsive"><table class="table table-bordered text-center align-middle mb-0"><thead><tr><th>True \ Predicted</th>{% for l in meta.confusion_matrix_labels %}<th>{{ l }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in meta.confusion_matrix %}{% set i = loop.index0 %}<tr><th class="text-start">{{ meta.confusion_matrix_labels[i] }}</th>{% for v in row %}<td {% if loop.index0 == i %}class="table-primary fw-bold"{% endif %}>{{ "{:,}".format(v) }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

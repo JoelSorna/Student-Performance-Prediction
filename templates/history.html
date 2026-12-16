@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Prediction History{% endblock %}{% block content %}
+<h1 class="fw-bold mb-1">Prediction history</h1><p class="text-muted">Latest 100 predictions saved in the local SQLite database.</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>ID</th><th>Date</th><th>Predicted category</th><th>Confidence</th><th></th></tr></thead><tbody>
+{% for row in rows %}<tr><td>#{{row.id}}</td><td>{{row.created_at}}</td><td><span class="badge text-bg-primary">{{row.predicted_class}}</span></td><td>{{ (row.confidence|string + "%") if row.confidence is not none else "N/A" }}</td><td><a href="/history/{{row.id}}" class="btn btn-sm btn-outline-primary">Details</a></td></tr>{% else %}<tr><td colspan="5" class="text-center text-muted p-4">No predictions saved yet.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,15 @@
+:root{--ink:#17243a;--muted:#69778c;--blue:#315efb;--line:#e8edf5}
+body{background:#f5f7fb;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.navbar{background:#17243a}.navbar-brand{letter-spacing:.2px}
+.hero{background:linear-gradient(120deg,#eaf0ff,#f4f7ff 65%,#e5f7f4);border:1px solid #e0e8fb;border-radius:22px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:1.5px;color:#315efb}
+.hero p{color:#53627a}.status-card{background:#fff;border:1px solid var(--line);padding:20px;border-radius:16px}
+.form-card,.card{border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(22,39,70,.035)}
+.section-title{font-size:1.05rem;font-weight:750;margin-bottom:16px}
+.form-label{font-weight:600;font-size:.9rem}.form-control,.form-select{min-height:46px;border-color:#dce3ee}
+.form-control:focus,.form-select:focus{border-color:#8ca5ff;box-shadow:0 0 0 .2rem rgba(49,94,251,.12)}
+.btn-primary{background:#315efb;border-color:#315efb}.btn-primary:hover{background:#244bd6}
+.result-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(22,39,70,.05)}
+.prediction-pill{display:inline-block;background:#eaf0ff;color:#244bd6;border-radius:999px;padding:12px 34px;font-size:2rem;font-weight:800;margin-top:12px}
+.confidence{font-size:2.3rem;font-weight:800;color:#315efb}
+.table thead th{background:#f7f9fc;color:#637189;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
